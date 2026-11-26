@@ -1,71 +1,63 @@
 [
   {
     "id": "mod-database-sql-c-1",
-    "title": "数据库系统与 SQL 架构原理与初始化",
+    "title": "键与实体关系 / 函数依赖与范式",
     "slug": "course-1",
-    "summary": "深度探索 数据库系统与 SQL 的设计理念、运行架构以及初始化配置引导。",
+    "summary": "例题研习覆盖关系模型、键、ER图、数据库设计、范式、函数依赖。",
     "order": 1,
     "difficulty": "easy",
-    "estimatedHours": 54,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-database-sql-l-1",
       "mod-database-sql-l-2"
     ],
     "tags": [
-      "数据库",
-      "SQL",
       "关系模型",
-      "JOIN",
-      "索引",
-      "事务",
+      "键",
+      "ER图",
+      "数据库设计",
       "范式",
-      "ER图"
+      "函数依赖"
     ]
   },
   {
     "id": "mod-database-sql-c-2",
-    "title": "数据库系统与 SQL 核心机制与开发实战",
+    "title": "连接与空值语义 / 分组与聚合条件",
     "slug": "course-2",
-    "summary": "掌握 数据库系统与 SQL 的核心组件、API 接口调用以及本地开发调试。",
+    "summary": "例题研习覆盖SQL、JOIN、NULL、分组聚合。",
     "order": 2,
     "difficulty": "easy",
-    "estimatedHours": 54,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-database-sql-l-3",
       "mod-database-sql-l-4"
     ],
     "tags": [
-      "数据库",
       "SQL",
-      "关系模型",
       "JOIN",
-      "索引",
-      "事务",
-      "范式",
-      "ER图"
+      "NULL",
+      "分组聚合"
     ]
   },
   {
     "id": "mod-database-sql-c-3",
-    "title": "数据库系统与 SQL 高级优化与生产部署",
+    "title": "组合索引与查询计划 / 事务隔离与并发读写",
     "slug": "course-3",
-    "summary": "学习如何进行系统性能监控调优、高可用集群部署与数据存储。",
+    "summary": "例题研习覆盖索引、最左前缀、SQL优化、事务、隔离级别、MVCC。",
     "order": 3,
     "difficulty": "easy",
-    "estimatedHours": 54,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-database-sql-l-5",
       "mod-database-sql-l-6"
     ],
     "tags": [
-      "数据库",
-      "SQL",
-      "关系模型",
-      "JOIN",
       "索引",
+      "最左前缀",
+      "SQL优化",
       "事务",
-      "范式",
-      "ER图"
+      "隔离级别",
+      "MVCC"
     ]
   }
 ]

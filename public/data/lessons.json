@@ -3,66 +3,102 @@
     "id": "mod-database-sql-l-1",
     "courseId": "mod-database-sql-c-1",
     "order": 1,
-    "title": "数据库系统与 SQL 环境依赖搭建与运行机制",
+    "title": "键与实体关系",
     "slug": "lesson-1-1",
-    "summary": "了解平台运行依赖、环境参数配置以及本地运行引导流程。",
-    "contentMarkdown": "# 数据库系统与 SQL 环境依赖搭建与运行机制\n          \n## 1. 概述与背景\n在进行 `数据库系统与 SQL` 的开发实践中，`数据库系统与 SQL 环境依赖搭建与运行机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数据库系统与 SQL 生产实践示例\nconsole.log(\"Initializing 数据库系统与 SQL engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括关系模型、键、ER图、数据库设计。",
+    "contentMarkdown": "## 例题1 · 键\n\n在关系模型中，能够唯一标识一条元组、且其任何真子集都不再具有唯一标识能力的属性集合称为什么？\n\n- A. 超键（Super Key）\n- B. 候选键（Candidate Key）\n- C. 外键（Foreign Key）\n- D. 非主属性（Non-prime Attribute）\n\n**参考答案**　B\n\n候选键是极小的超键：既能唯一标识元组，又不含多余属性。超键只要求唯一性，不要求极小性，所以 A 不对；外键用于引用其他关系的主键，C 不对；非主属性是不属于任何候选键的属性，D 不对。主键是从候选键中选定的一个。\n\n## 例题2 · 数据库设计\n\n在 ER 图向关系模式转换时，一个多对多（M:N）联系通常如何处理？\n\n- A. 把联系的属性合并进任意一方实体的关系模式\n- B. 为该联系单独建立一个关系，主键由双方实体主键组合而成\n- C. 在两个实体表中互相添加对方主键作为外键即可\n- D. M:N 联系无法用关系模型表示，需改用层次模型\n\n**参考答案**　B\n\nM:N 联系必须转换为独立的关系（中间表/连接表），主键为参与双方主键的组合，联系自身的属性也放入该表。1:N 联系才可以把一方主键并入 N 方作外键；选项 C 的做法无法表达多对多且会造成冗余。关系模型完全可以表示 M:N，D 错误。",
+    "knowledgePoints": [
+      "db-kp-0004",
+      "db-kp-0080"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-database-sql-q-1",
+      "mod-database-sql-q-12"
+    ]
   },
   {
     "id": "mod-database-sql-l-2",
     "courseId": "mod-database-sql-c-1",
     "order": 2,
-    "title": "数据库系统与 SQL 配置文件覆盖与属性解析",
+    "title": "函数依赖与范式",
     "slug": "lesson-1-2",
-    "summary": "学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
-    "contentMarkdown": "# 数据库系统与 SQL 配置文件覆盖与属性解析\n          \n## 1. 概述与背景\n在进行 `数据库系统与 SQL` 的开发实践中，`数据库系统与 SQL 配置文件覆盖与属性解析` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数据库系统与 SQL 生产实践示例\nconsole.log(\"Initializing 数据库系统与 SQL engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括范式、函数依赖、数据库设计。",
+    "contentMarkdown": "## 例题1 · 函数依赖\n\n一个关系已满足 1NF，若它的每个非主属性都完全函数依赖于候选键（消除了对候选键的部分依赖），则它至少达到了哪个范式？\n\n- A. 第二范式（2NF）\n- B. 第三范式（3NF）\n- C. BC 范式（BCNF）\n- D. 第四范式（4NF）\n\n**参考答案**　A\n\n2NF 的定义就是在 1NF 基础上消除非主属性对候选键的部分函数依赖。3NF 还要求消除传递依赖，BCNF 要求所有决定因素都是候选键，4NF 处理多值依赖，题干条件尚不足以保证这些更高范式。\n\n## 例题2 · 数据库设计\n\n关于数据库范式化与反范式化的取舍，下列说法正确的有？（多选）\n\n- A. 范式化能减少数据冗余，降低更新异常的风险\n- B. 高度范式化可能导致查询需要更多 JOIN，读性能下降\n- C. 反范式化通过适度冗余换取读性能，但要维护冗余数据的一致性\n- D. 生产系统必须严格达到 BCNF，否则无法通过数据库引擎的建表校验\n\n**参考答案**　A、B、C\n\nA、B、C 是范式化与反范式化的经典权衡：范式化消除冗余与更新异常，但多表 JOIN 增多；反范式化用冗余换读性能，代价是要同步维护冗余副本。D 错误：范式是设计准则，数据库引擎不会强制校验建表语句是否满足某个范式。",
+    "knowledgePoints": [
+      "db-kp-0077"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-database-sql-q-5",
+      "mod-database-sql-q-18"
+    ]
   },
   {
     "id": "mod-database-sql-l-3",
     "courseId": "mod-database-sql-c-2",
     "order": 1,
-    "title": "数据库系统与 SQL API 接口规范与数据通信",
+    "title": "连接与空值语义",
     "slug": "lesson-2-1",
-    "summary": "掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
-    "contentMarkdown": "# 数据库系统与 SQL API 接口规范与数据通信\n          \n## 1. 概述与背景\n在进行 `数据库系统与 SQL` 的开发实践中，`数据库系统与 SQL API 接口规范与数据通信` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数据库系统与 SQL 生产实践示例\nconsole.log(\"Initializing 数据库系统与 SQL engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括SQL、JOIN、NULL。",
+    "contentMarkdown": "## 例题1 · JOIN\n\n表 A 有 5 行，表 B 有 3 行，执行 SELECT * FROM A CROSS JOIN B; 结果集有多少行？\n\n- A. 5 行\n- B. 8 行\n- C. 15 行\n- D. 3 行\n\n**参考答案**　C\n\nCROSS JOIN 产生笛卡尔积，行数为两表行数之积 5 × 3 = 15。8 行是把行数相加的常见误解；只有加了连接条件（如 INNER JOIN ... ON）才可能减少行数。\n\n## 例题2 · NULL\n\n下列关于 SQL 中 NULL 的说法，正确的是？\n\n- A. NULL = NULL 的比较结果为 TRUE\n- B. 判断某列是否为空应使用 col IS NULL 而不是 col = NULL\n- C. COUNT(col) 会把该列为 NULL 的行也计入\n- D. NULL 与任何数值相加结果为 0\n\n**参考答案**　B\n\nSQL 采用三值逻辑，NULL 与任何值（包括 NULL）用 = 比较结果都是 UNKNOWN，因此必须用 IS NULL / IS NOT NULL 判断。COUNT(col) 只统计非 NULL 值（COUNT(*) 才统计所有行）；NULL 参与算术运算结果仍是 NULL，不是 0。",
+    "knowledgePoints": [
+      "db-kp-0026"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-database-sql-q-3",
+      "mod-database-sql-q-10"
+    ]
   },
   {
     "id": "mod-database-sql-l-4",
     "courseId": "mod-database-sql-c-2",
     "order": 2,
-    "title": "数据库系统与 SQL 核心控制器与数据校验机制",
+    "title": "分组与聚合条件",
     "slug": "lesson-2-2",
-    "summary": "掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
-    "contentMarkdown": "# 数据库系统与 SQL 核心控制器与数据校验机制\n          \n## 1. 概述与背景\n在进行 `数据库系统与 SQL` 的开发实践中，`数据库系统与 SQL 核心控制器与数据校验机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数据库系统与 SQL 生产实践示例\nconsole.log(\"Initializing 数据库系统与 SQL engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
+    "summary": "研习主题包括SQL、分组聚合。",
+    "contentMarkdown": "## 例题1 · 分组聚合\n\n执行以下 SQL：\nSELECT dept, COUNT(*) AS cnt\nFROM emp\nWHERE salary > 5000\nGROUP BY dept\nHAVING COUNT(*) >= 3;\n关于 WHERE 与 HAVING 的作用，下列说法正确的是？\n\n- A. WHERE 在分组后过滤组，HAVING 在分组前过滤行\n- B. WHERE 在分组前过滤行，HAVING 在分组后过滤组\n- C. 两者作用相同，可以互换而不影响结果\n- D. HAVING 中不允许使用聚合函数\n\n**参考答案**　B\n\nSQL 逻辑执行顺序为 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY。WHERE 先过滤掉 salary <= 5000 的行，之后按 dept 分组，HAVING 再淘汰组内行数少于 3 的组。HAVING 恰恰常配合聚合函数使用，故 D 错误；两者作用阶段不同，不能简单互换，故 C 错误。\n\n## 例题2 · 分组聚合\n\n要查询每个部门的最高薪资并按部门列出，最合适的 SQL 是？\n\n- A. SELECT dept, MAX(salary) FROM emp GROUP BY dept;\n- B. SELECT dept, MAX(salary) FROM emp;\n- C. SELECT dept, salary FROM emp WHERE salary = MAX(salary);\n- D. SELECT dept, TOP(salary) FROM emp GROUP BY dept;\n\n**参考答案**　A\n\n按部门分组后对每组取 MAX(salary) 即得每部门最高薪资。B 缺少 GROUP BY，标准 SQL 中非聚合列 dept 与聚合函数混用是非法的；C 中 WHERE 子句不允许直接使用聚合函数；D 的 TOP 不是聚合函数，语法不成立。",
     "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-database-sql-q-2",
+      "mod-database-sql-q-11"
+    ]
   },
   {
     "id": "mod-database-sql-l-5",
     "courseId": "mod-database-sql-c-3",
     "order": 1,
-    "title": "数据库系统与 SQL 缓存优化与垃圾回收调优",
+    "title": "组合索引与查询计划",
     "slug": "lesson-3-1",
-    "summary": "定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
-    "contentMarkdown": "# 数据库系统与 SQL 缓存优化与垃圾回收调优\n          \n## 1. 概述与背景\n在进行 `数据库系统与 SQL` 的开发实践中，`数据库系统与 SQL 缓存优化与垃圾回收调优` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数据库系统与 SQL 生产实践示例\nconsole.log(\"Initializing 数据库系统与 SQL engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括索引、最左前缀、SQL优化。",
+    "contentMarkdown": "## 例题1 · 最左前缀\n\nInnoDB 表上存在联合索引 idx(a, b, c)。下列哪个查询条件最能完整利用该索引（走最左前缀且三列都参与索引查找）？\n\n- A. WHERE b = 1 AND c = 2\n- B. WHERE a = 1 AND c = 2\n- C. WHERE a = 1 AND b = 1 AND c = 2\n- D. WHERE c = 2\n\n**参考答案**　C\n\n联合索引遵循最左前缀原则：必须从 a 开始连续匹配。C 中 a、b、c 均为等值条件，可完整使用索引。A 和 D 缺少最左列 a，通常无法利用该索引定位；B 缺少 b，索引只能有效用到 a 这一列，c 需要在索引记录上额外过滤。\n\n## 例题2 · SQL优化\n\nEXPLAIN 显示某查询 type 为 ALL、rows 接近全表行数。WHERE 条件为 WHERE DATE(create_time) = '2026-01-01'，且 create_time 上已建索引。最可能的原因是？\n\n- A. 索引损坏，需要重建表\n- B. 对索引列使用了函数 DATE()，导致索引失效而走全表扫描\n- C. InnoDB 不支持对时间类型的列建立索引\n- D. EXPLAIN 只对 SELECT * 形式的查询生效\n\n**参考答案**　B\n\n对索引列施加函数或运算（DATE(create_time)）会使优化器无法直接利用 B+ 树的有序性，从而放弃索引走全表扫描。改写为范围条件 create_time >= '2026-01-01' AND create_time < '2026-01-02' 即可利用索引。InnoDB 支持时间列索引，C 错；EXPLAIN 适用于各类查询语句，D 错。",
+    "knowledgePoints": [
+      "db-kp-0052"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-database-sql-q-6",
+      "mod-database-sql-q-13"
+    ]
   },
   {
     "id": "mod-database-sql-l-6",
     "courseId": "mod-database-sql-c-3",
     "order": 2,
-    "title": "数据库系统与 SQL 可观测性日志与分布式链路监控",
+    "title": "事务隔离与并发读写",
     "slug": "lesson-3-2",
-    "summary": "配置全局日志收集管道，分析高负载服务下的运行指标波动。",
-    "contentMarkdown": "# 数据库系统与 SQL 可观测性日志与分布式链路监控\n          \n## 1. 概述与背景\n在进行 `数据库系统与 SQL` 的开发实践中，`数据库系统与 SQL 可观测性日志与分布式链路监控` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 数据库系统与 SQL 生产实践示例\nconsole.log(\"Initializing 数据库系统与 SQL engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括事务、隔离级别、MVCC。",
+    "contentMarkdown": "## 例题1 · 隔离级别\n\n在 SQL 标准的四种隔离级别中，能避免脏读和不可重复读、但仍可能出现幻读的是哪一级？\n\n- A. READ UNCOMMITTED\n- B. READ COMMITTED\n- C. REPEATABLE READ\n- D. SERIALIZABLE\n\n**参考答案**　C\n\n按 SQL 标准：READ UNCOMMITTED 三种读异常都可能出现；READ COMMITTED 避免脏读但允许不可重复读；REPEATABLE READ 避免脏读和不可重复读，仍允许幻读；SERIALIZABLE 全部避免。（注意 MySQL InnoDB 的 RR 通过间隙锁与 MVCC 在很大程度上抑制了幻读，但题目问的是标准定义。）\n\n## 例题2 · MVCC\n\nInnoDB 在不加读锁的情况下，通过为数据保留多个版本、让不同事务读取各自可见的快照来实现读写并发不互斥。这种并发控制技术的英文缩写是什么？\n\n**参考答案**　MVCC|多版本并发控制|Multi-Version Concurrency Control\n\nMVCC（Multi-Version Concurrency Control，多版本并发控制）借助 undo log 版本链和 Read View 判定可见性，使快照读不加锁即可读到一致性数据，读写互不阻塞，显著提升并发能力。RC 与 RR 隔离级别的差异在于生成 Read View 的时机不同（每条语句 vs 事务内首次读取）。",
+    "knowledgePoints": [
+      "db-kp-0057",
+      "db-kp-0070"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-database-sql-q-8",
+      "mod-database-sql-q-24"
+    ]
   }
 ]

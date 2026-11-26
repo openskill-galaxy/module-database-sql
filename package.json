@@ -2,7 +2,7 @@
   "name": "openskill-module-database-sql",
   "version": "1.0.0",
   "private": true,
-  "description": "OpenSkill Galaxy reusable static learning module template.",
+  "description": "面向数据库课程数据分析后端开发与面试",
   "type": "module",
   "scripts": {
     "dev": "vite",

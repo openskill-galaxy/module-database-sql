@@ -87,7 +87,8 @@
     "description": "数据库标签：BY",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "by"
+    "slug": "by-db-tag-010",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-011",
@@ -123,7 +124,8 @@
     "description": "数据库标签：JOIN",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "join"
+    "slug": "join-db-tag-014",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-015",
@@ -141,7 +143,8 @@
     "description": "数据库标签：JOIN",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "join"
+    "slug": "join-db-tag-016",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-017",
@@ -159,7 +162,8 @@
     "description": "数据库标签：JOIN",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "join"
+    "slug": "join-db-tag-018",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-019",
@@ -177,7 +181,8 @@
     "description": "数据库标签：JOIN",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "join"
+    "slug": "join-db-tag-020",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-021",
@@ -204,7 +209,8 @@
     "description": "数据库标签：JOIN",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "join"
+    "slug": "join-db-tag-023",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-024",
@@ -321,7 +327,8 @@
     "description": "数据库标签：TABLE",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "table"
+    "slug": "table-db-tag-036",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-037",
@@ -339,7 +346,8 @@
     "description": "数据库标签：TABLE",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "table"
+    "slug": "table-db-tag-038",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-039",
@@ -456,7 +464,8 @@
     "description": "数据库标签：NULL",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "null"
+    "slug": "null-db-tag-051",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-052",
@@ -501,7 +510,8 @@
     "description": "数据库标签：KEY",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "key"
+    "slug": "key-db-tag-056",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-057",
@@ -753,7 +763,8 @@
     "description": "数据库标签：READ",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "read"
+    "slug": "read-db-tag-084",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-085",
@@ -780,7 +791,8 @@
     "description": "数据库标签：READ",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "read"
+    "slug": "read-db-tag-087",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-088",
@@ -1266,7 +1278,8 @@
     "description": "数据库标签：属性",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "属性"
+    "slug": "属性-db-tag-141",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-142",
@@ -1887,7 +1900,8 @@
     "description": "数据库标签：数据库设计",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "数据库设计"
+    "slug": "数据库设计-db-tag-210",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-211",
@@ -1896,7 +1910,8 @@
     "description": "数据库标签：数据字典",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "数据字典"
+    "slug": "数据字典-db-tag-211",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-212",
@@ -2058,7 +2073,8 @@
     "description": "数据库标签：恢复",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "恢复"
+    "slug": "恢复-db-tag-229",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-230",
@@ -2301,7 +2317,8 @@
     "description": "数据库标签：SQL",
     "count": 0,
     "createdAt": "2026-07-02T00:00:00.000Z",
-    "slug": "sql"
+    "slug": "sql-db-tag-256",
+    "editorialStatus": "draft"
   },
   {
     "id": "db-tag-257",

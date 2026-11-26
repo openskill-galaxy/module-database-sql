@@ -1,6 +1,7 @@
 {
-  "short_name": "OpenSkill Module",
-  "name": "OpenSkill Galaxy — 学习自测模块",
+  "short_name": "数据库系统与 SQL",
+  "name": "OpenSkill Galaxy — 数据库系统与 SQL",
+  "description": "面向计算机专业学生数据分析学习者后端开发学习者和准备面试的人系统学习数据库基本概念关系模型SQL查询索引事务范式ER图和数据库设计综合案例的静态学习模块。",
   "icons": [
     {
       "src": "favicon.svg",
@@ -8,9 +9,10 @@
       "sizes": "any"
     }
   ],
-  "start_url": ".",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "start_url": "/module-database-sql/",
+  "scope": "/module-database-sql/",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3039c9",
   "display": "standalone",
   "orientation": "portrait"
 }
